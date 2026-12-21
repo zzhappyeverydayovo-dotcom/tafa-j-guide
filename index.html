@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf4"><meta name="robots" content="noindex">
+<title>天美艺术街区 · J 栋步行导览</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;height:100%;color:#202f3a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f3e8;-webkit-tap-highlight-color:transparent}button{color:inherit;background:white;border:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650;border-radius:16px;cursor:pointer;min-height:44px;transition:transform .15s}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid #1685f4}svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#map,#map>canvas,#route,#labels,#fallback{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}#map{cursor:grab}#map:active{cursor:grabbing}#map>*{pointer-events:none}
+header,footer,.cap,.controls,.legend{position:absolute}header{inset:0 0 auto;display:flex;align-items:center;gap:10px;pointer-events:none;padding:calc(18px + env(safe-area-inset-top)) 5vw 38px;background:linear-gradient(#fffdf6 5%,#fffdf6e6 49%,transparent)}
+header .icon{width:44px;height:44px}h1{font-size:21px;letter-spacing:.01em;line-height:1.15;margin:0;font-weight:850}header small{display:block;margin-top:4px;font-size:12px;font-weight:650;color:#566572;letter-spacing:.13em}
+#info{font-size:13px;pointer-events:auto;margin-left:auto;border:1px solid #edc779;color:#834411;background:#fff2cf;padding:0 11px;min-height:35px;border-radius:25px}#info svg{width:16px;height:16px}
+.controls{right:15px;bottom:calc(100% - var(--bottom) + 12px);display:grid;gap:8px}.controls button,.legend{background:#fffefaf7;box-shadow:0 2px 9px #65513b24,0 1px 1px #65513b22;border:1px solid #fff;width:44px;height:44px;border-radius:15px}.controls button{font-size:14px}.controls .duo{display:grid;border-radius:15px;overflow:hidden;box-shadow:0 2px 9px #65513b24}.duo button{border-radius:0;box-shadow:none}.duo button+button{border-top:1px solid #eee}
+.legend{left:15px;bottom:calc(100% - var(--bottom) + 12px);width:auto;display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;font-size:12px;font-weight:600;color:#55616c}.legend svg{width:16px}
+footer{bottom:0;left:50%;transform:translateX(-50%);width:min(100%,490px);border-radius:28px 28px 0 0;background:#fffefa;padding:19px 20px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 35px #45341c1d;border:1px solid white}
+#start{border-radius:12px;font-size:15px;color:#1560cc;background:#eef6ff;padding:0 10px;min-height:38px;gap:6px}#start svg{width:16px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:white;border:4px solid #2878f9}
+.row{display:flex;gap:11px;align-items:center}.row h2{margin:0;font-weight:800;font-size:clamp(21px,5.9vw,27px);letter-spacing:-.02em;line-height:1.3}.badge{background:#f05532;color:white;display:flex;align-items:center;justify-content:center;border-radius:13px;font:900 26px Arial;width:40px;height:40px;box-shadow:inset 0 -3px 0 #da4226;flex-shrink:0}
+#content{margin:12px 0 16px;min-height:46px;font-size:15px;line-height:1.55;color:#526372}#content strong{color:#233a4b}#step{font-weight:750;font-size:14px;color:#1861cb}.actions{display:flex;gap:10px}.actions button{padding:0 14px;height:50px;font-size:16px}#next{background:#1466eb;color:#fff;flex:auto;box-shadow:inset 0 -3px 0 #1154d1}#back{background:#edf1f4;min-width:30%}#selectbox{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}#selectbox small{color:#6a747d;font-size:13px}.cap{white-space:nowrap;line-height:1.25;transform:translate(-50%,-50%);font-size:14px;font-weight:750;display:flex;align-items:center;gap:5px;justify-content:center}.block{background:#fffcf3f0;box-shadow:0 2px 3px #74351f38;border-radius:7px;color:#684531;font:800 13px Arial;min-width:22px;padding:4px}
+.flag,.shop,.place{padding:8px 11px;background:#1268ec;color:white;box-shadow:0 3px 0 #184dc4,0 5px 10px #36363428;border:2px solid white;border-radius:14px;font-size:15px}
+.flag:after,.shop:after,.place:after{content:"";position:absolute;top:99%;border:7px solid transparent;border-top-color:inherit;left:calc(50% - 7px)}.end{background:#f14c27;box-shadow:0 3px 0 #bf3418,0 5px 10px #57342630}.shop,.place{color:#704023;background:#fffcf1;box-shadow:0 3px 8px #74492233;font-size:13px;padding:6px 8px;border-radius:11px}.shop svg{width:18px;height:18px;color:#e45a2f}.place{color:#1657b7;background:#fff}.road{color:#576677;letter-spacing:.14em;font-weight:700;text-shadow:0 1px white,1px 0 white,0 -1px white,-1px 0 white;font-size:14px}
+dialog{width:min(92%,440px);border:0;border-radius:25px;padding:23px;background:#fffef9;color:inherit;box-shadow:0 20px 60px #0002}dialog::backdrop{background:#16273457}dialog h2{margin:0 0 14px;font-size:21px}dialog button{width:100%;background:#edf4ff;margin-top:10px;padding:12px;color:#115dc6}dialog p,dialog li{line-height:1.6}dialog ol{padding-left:24px}dialog li{margin-bottom:12px}dialog button:last-child{background:#eaece9;color:#364558}#fallback{object-fit:contain;display:none}.static #fallback{display:block}.static .controls,.static .legend,.static #labels,.static #route{display:none}
+@media(min-width:720px){header{padding:24px 34px 55px}footer{bottom:24px;border-radius:25px;width:444px;padding:19px 24px}.controls{right:30px;bottom:32px}.legend{bottom:32px;left:26px}h1{font-size:24px}header .icon{width:50px;height:50px}.shop{font-size:15px}.flag{font-size:17px}.block{font-size:15px}}
+@media(max-width:719px){.duo{display:none!important}.row h2{font-size:clamp(19px,5.7vw,24px)}.flag{font-size:14px;padding:7px 9px}.road{font-size:12px}.controls{gap:6px}}
+@media(max-height:730px),(max-width:355px){footer{padding:12px 15px calc(10px + env(safe-area-inset-bottom))}#content{font-size:14px;min-height:40px;margin:7px 0 10px}#selectbox{margin-bottom:7px}.actions button{height:45px}header{padding:calc(10px + env(safe-area-inset-top)) 12px 19px;gap:6px}h1{font-size:18px}header .icon{width:37px}#info{font-size:12px;padding:0 7px}.legend{display:none}}
+@media(max-height:520px) and (min-width:540px){footer{left:8px;transform:none;bottom:8px;width:300px;border-radius:20px}.controls{bottom:16px;right:12px}.duo{display:none!important}.row h2{font-size:19px}}
+.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:white}
+header small,#info,#mode,#start{white-space:nowrap}
+@media(max-width:365px){header small{letter-spacing:0;font-size:11px}#info{font-size:12px;gap:3px}#mode{font-size:12px}#start{font-size:14px}.flag{font-size:13px}.shop{font-size:12px;padding:5px}.legend{display:none}}
+.turnNote{background:#fff;border:1.5px solid #1466eb;color:#104eaa;border-radius:12px;padding:6px 9px;font-size:13px;box-shadow:0 2px 6px #18385928}
+#tour,#switch,#cue,#look,#walker{display:none}
+body.walking #route,body.walking #labels,body.walking .duo,body.walking #view,body.walking .legend{display:none!important}
+body.walking #cue:not([hidden]){display:flex;gap:5px;align-items:center;justify-content:center;transform:translate(-50%,-50%);position:absolute;white-space:nowrap;font-weight:700;background:#065ddd;color:#fff;padding:9px 13px;border:2px solid white;box-shadow:0 4px 12px #18488544;border-radius:14px;font-size:14px}
+body.walking #cue.dest{background:#e34523}
+#cue:after{content:"";position:absolute;top:100%;left:calc(50% - 7px);border:7px solid transparent;border-top-color:white}
+body.walking #look{display:block;pointer-events:none;position:absolute;bottom:calc(100% - var(--bottom) + 12px);left:14px;font-size:12px;font-weight:600;background:#ffffffeb;padding:8px 11px;border-radius:12px;color:#435467}
+body.walking header{background:linear-gradient(#fffcf7f7,#fffcf7de 53%,transparent)}
+body.walking #tour{display:flex;align-items:center;gap:12px;height:28px;margin:4px 0 11px}
+#tour input{margin:0;flex:1;min-width:50px;accent-color:#1767e6;width:100%;height:30px;touch-action:none;cursor:pointer}
+#rate{padding:4px 8px;font-size:14px;min-height:32px;border-radius:10px;background:#edf3fc;color:#174ea9;min-width:46px}
+#switch{position:absolute;z-index:2;right:14px;top:calc(80px + env(safe-area-inset-top));box-shadow:0 2px 12px #153e6d24;font-size:14px;min-height:41px;padding:0 13px;border-radius:14px}
+body:not(.static) #switch{display:flex}
+#switch svg{width:18px;height:18px}
+#walker{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);border:4px solid white;background:#1744c9;border-radius:50%;box-shadow:0 0 0 8px #1170ff33}
+#walker:before{content:"";position:absolute;left:1px;top:-16px;border:7px solid transparent;border-bottom:10px solid #1744c9;transform:translateY(-4px)}
+#play{display:none;background:#1466eb;color:white;flex:1;box-shadow:inset 0 -3px 0 #1154d1}
+body.walking #play{display:flex}
+body.walking #back,body.walking #next{background:#edf2f7;color:#22374e;flex:none;min-width:0;box-shadow:none}
+body.walking #content{margin-bottom:4px;min-height:3.1em}
+body.walking .actions{gap:8px}
+body.walking .actions button{padding:0 12px}
+@media(max-width:370px),(max-height:555px){body.walking .actions button{padding:0 8px;font-size:14px}#switch{top:calc(62px + env(safe-area-inset-top));font-size:13px;padding:0 9px}body.walking #tour{margin:3px 0 6px}body.walking #look{display:none}}
+@media(max-height:520px) and (min-width:540px){footer{width:295px}body.walking .controls{bottom:14px}body.walking #look{display:none}}
+@media(min-width:720px){#switch{right:32px;top:94px}body.walking #look{left:32px;bottom:32px}body.walking .actions button{padding:0 19px}}
+@media(max-height:400px){body.walking #content{font-size:13px;margin-top:5px}body.walking .actions button{min-height:37px;height:37px}}
+</style>
+<body>
+<main id="map" aria-label="天美街区三维步行示意图，步行时拖动环顾，地图上双指缩放和旋转">
+<img id="fallback" alt="路线总览">
+<svg id="route"><path id="halo" stroke="white"/><path id="line" stroke="#166afb"/><g id="arrows"></g><circle id="origin" fill="#186bf6" r="8" stroke="white" stroke-width="4"/><circle id="goal" fill="#ff502c" r="8" stroke="white" stroke-width="4"/></svg>
+<div id="labels"></div><div id="walker"></div><div id="cue" hidden></div></main>
+<button id="switch"></button><div id="look">拖动环顾 · 步行模拟</div>
+<header>
+<svg class="icon" viewBox="0 0 48 48" stroke="none" style="stroke:none"><rect width="48" height="48" rx="15" fill="#f35935"/><path fill="#fff9e9" d="M7 36V17l9-6 8 6 8-6 9 6v19h-6V24a3 3 0 0 0-6 0v12H19V24a3 3 0 0 0-6 0v12z"/><path fill="#fff9e9" d="M22 8h4v5h-4z"/></svg>
+<div><h1>天美艺术街区</h1><small>天津美术学院 · 步行导览</small></div>
+<button id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></svg>路线待核实</button></header>
+<div class="legend"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>拖动地图 · 双指缩放旋转</div>
+<div class="controls">
+<button id="view">俯视</button><div class="duo"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+<button id="reset" aria-label="恢复当前路线视角" title="复位"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<footer>
+<div id="selectbox"><button id="start" aria-label="切换起点"></button><small id="mode"></small></div>
+<div aria-live="polite"><div class="row"><span class="badge">J</span><h2 id="title"></h2></div><div id="content"></div></div>
+<div id="tour"><input type="range" id="seek" aria-label="步行预演进度" min="0" max="1000" step="1" value="0"><button id="rate" aria-label="切换演示速度">1×</button></div>
+<div class="actions"><button id="back"></button><button id="play"></button><button id="next"></button></div>
+</footer>
+<dialog id="popup"></dialog>
+<script defer src="guide.js?v=4"></script>
+</body></html>
